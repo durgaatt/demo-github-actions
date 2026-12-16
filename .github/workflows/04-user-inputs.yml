@@ -1,4 +1,6 @@
+
 name: Manual Workflow with Inputs
+
 on:
   workflow_dispatch:
     inputs:
@@ -37,4 +39,3 @@ jobs:
         run: echo "Application: ${{ inputs.application }}"
       - name: Print Message
         run: echo "Message: ${{ inputs.message }}"
-
