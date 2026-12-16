@@ -1,4 +1,6 @@
+
 name: Manual Workflow with Inputs
+
 on:
   workflow_dispatch:
     inputs:
@@ -13,7 +15,6 @@ on:
         required: true
         type: choice
         options:
-          - Test
           - Dev
           - QA
           - Prod
@@ -46,4 +47,3 @@ jobs:
 
       - name: Print Message
         run: echo "Message: ${{ inputs.message }}"
-
