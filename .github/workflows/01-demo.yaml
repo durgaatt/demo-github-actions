@@ -2,7 +2,7 @@ name: My First Workflow
 on:
   push:
     branches:
-      - main
+      - feature
 jobs:
   hello:
     runs-on: ubuntu-latest
