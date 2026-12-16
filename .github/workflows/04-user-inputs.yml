@@ -1,6 +1,4 @@
-
 name: Manual Workflow with Inputs
-
 on:
   workflow_dispatch:
     inputs:
