@@ -19,3 +19,38 @@ jobs:
     with:
       app_name: User
       environment: Prod
+
+name: Main Application Workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  cart:
+    uses: ./.github/workflows/11-reusable-build.yml
+    with:
+      app_name: Cart
+      environment: Dev
+
+  catalogue:
+    uses: ./.github/workflows/11-reusable-build.yml
+    with:
+      app_name: Catalogue
+      environment: QA
+
+  user:
+    uses: ./.github/workflows/11-reusable-build.yml
+    with:
+      app_name: User
+      environment: Prod
+
+  print-version:
+    needs: [cart, catalogue, user]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Application Versions
+        run: |
+          echo "Cart Version: ${{ needs.cart.outputs.app_version }}"
+          echo "Catalogue Version: ${{ needs.catalogue.outputs.app_version }}"
+          echo "User Version: ${{ needs.user.outputs.app_version }}"
