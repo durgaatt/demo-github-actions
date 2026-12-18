@@ -1,0 +1,44 @@
+
+name: Upload Download Artifact
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create Build Directory
+        run: mkdir -p build
+
+      - name: Create Application Files
+        run: |
+          echo "Welcome to GitHub Actions" > build/index.html
+          echo "Application version v1.0" >> build/index.html
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: application-build
+          path: build/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: application-build
+          path: downloaded/
+
+      - name: Verify Downloaded Files
+        run: |
+          ls -l downloaded/
+          cat downloaded/index.html
+
+      - name: Deploy Application
+        run: echo "Application deployment completed"
