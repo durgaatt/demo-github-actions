@@ -3,19 +3,19 @@ on:
   workflow_dispatch:
 jobs:
   cart:
-    uses: ./.github/workflows/10-reusable-build.yml
+    uses: ./.github/workflows/11-reusable-build.yml
     with:
       app_name: Cart
       environment: Dev
 
   catalogue:
-    uses: ./.github/workflows/10-reusable-build.yml
+    uses: ./.github/workflows/11-reusable-build.yml
     with:
       app_name: Catalogue
       environment: QA
 
   user:
-    uses: ./.github/workflows/10-reusable-build.yml
+    uses: ./.github/workflows/11-reusable-build.yml
     with:
       app_name: User
       environment: Prod
