@@ -9,7 +9,9 @@ jobs:
 
     steps:
       - name: Build Application
-        run: echo "Building application"
+        run: |
+            echo "Building application"
+            exit 1
 
       - name: Success Message
         if: success()
