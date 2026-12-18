@@ -24,7 +24,7 @@ jobs:
     with:
       app_name: User
       environment: Prod
-      app_version: v1.0.0  
+      app_version: v1.0.0
 
   print-version:
     needs: [cart, catalogue, user]
@@ -33,7 +33,6 @@ jobs:
     steps:
       - name: Print Application Versions
         run: |
-          echo "Cart Version: ${{ needs.cart.inputs.app_version }}"
-          echo "Catalogue Version: ${{ needs.catalogue.inputs.app_version }}"
-          echo "User Version: ${{ needs.user.inputs.app_version }}"
-
+          echo "Cart Version: ${{ needs.cart.outputs.app_version }}"
+          echo "Catalogue Version: ${{ needs.catalogue.outputs.app_version }}"
+          echo "User Version: ${{ needs.user.outputs.app_version }}"
