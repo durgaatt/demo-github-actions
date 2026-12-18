@@ -1,0 +1,33 @@
+name: Reusable Build Workflow
+on:
+  workflow_call:
+    inputs:
+      app_name:
+        description: Application name
+        required: true
+        type: string
+
+      environment:
+        description: Deployment environment
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Application
+        run: |
+          echo "Application: ${{ inputs.app_name }}"
+
+      - name: Print Environment
+        run: |
+          echo "Environment: ${{ inputs.environment }}"
+
+      - name: Build Application
+        run: |
+          echo "Building ${{ inputs.app_name }}"
+
+      - name: Build Completed
+        run: echo "Build completed successfully"
