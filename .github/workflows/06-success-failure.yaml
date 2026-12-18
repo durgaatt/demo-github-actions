@@ -20,3 +20,7 @@ jobs:
       - name: Failure Message
         if: failure()
         run: echo "Build failed"
+
+      - name: Always Message
+        if: always()
+        run: echo " ${{ github.workspace }}/* "
