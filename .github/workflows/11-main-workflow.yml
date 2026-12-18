@@ -10,21 +10,21 @@ jobs:
     with:
       app_name: Cart
       environment: Dev
-      app_version: 1.0
+      app_version: 1.0.0
 
   catalogue:
     uses: ./.github/workflows/11-reusable-build.yml
     with:
       app_name: Catalogue
       environment: QA
-      app_version: 1.0
+      app_version: 1.0.0
 
   user:
     uses: ./.github/workflows/11-reusable-build.yml
     with:
       app_name: User
       environment: Prod
-      app_version: 1.0  
+      app_version: 1.0.0  
 
   print-version:
     needs: [cart, catalogue, user]

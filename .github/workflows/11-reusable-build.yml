@@ -15,7 +15,7 @@ on:
       app_version:
         description: Application Version
         required: true
-        type: boolean
+        type: number
 
     # outputs:
     #   app_version:
