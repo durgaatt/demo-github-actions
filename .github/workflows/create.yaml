@@ -6,6 +6,8 @@ jobs:
     steps:
       - name: checkout code
         uses: actions/checkout@v6
+      - name: check ip
+        run: hostname -I
 
       - name: list files
         run: ls -l
