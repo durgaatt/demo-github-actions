@@ -6,7 +6,6 @@ on:
         description: "Enter your name"
         required: true
         type: string
-        default: "Durga"
       environment:
         description: "Select environment"
         required: true
@@ -19,12 +18,10 @@ on:
         description: "Enter application name"
         required: true
         type: string
-        default: "Roboshop"
       message:
         description: "Enter your message"
         required: true
         type: string
-        default: "Hello DevOps"
 jobs:
   print-inputs:
     runs-on: ubuntu-latest
