@@ -11,11 +11,16 @@ on:
         description: Deployment environment
         required: true
         type: string
-
-    outputs:
+      
       app_version:
-        description: Application version
-        value: ${{ jobs.build.outputs.version }}
+        description: Application Version
+        required: true
+        type: boolean
+
+    # outputs:
+    #   app_version:
+    #     description: Application version
+    #     value: ${{ jobs.build.outputs.version }}
 
 jobs:
   build:
@@ -38,9 +43,10 @@ jobs:
           echo "Building ${{ inputs.app_name }}"
 
       - name: Set Version
-        id: set-version
-        run: echo "version=v1.0" >> "$GITHUB_OUTPUT"
+        # id: set-version
+        run: |
+          echo "app_version:v${{ inputs.app_Version }}"
+        # run: echo "version=v1.0" >> "$GITHUB_OUTPUT"
 
       - name: Build Completed
         run: echo "Build completed successfully"
-
