@@ -1,0 +1,23 @@
+name: Upload Artifact Demo
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create Build Directory
+        run: mkdir -p build
+
+      - name: Create Application File
+        run: |
+          echo "Welcome to GitHub Actions"
+          echo "This is my first artifact"
+          > build/index.html
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-application
+          path: build/
