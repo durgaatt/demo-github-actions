@@ -19,7 +19,7 @@ jobs:
     with:
       app_name: User
       environment: Prod
-jobs:
+  
   build:
     uses: ./.github/workflows/11-reusable-build.yml
 
