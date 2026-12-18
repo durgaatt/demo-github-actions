@@ -33,7 +33,7 @@ jobs:
     steps:
       - name: Print Application Versions
         run: |
-          echo "Cart Version: ${{ needs.cart.inputs.app_Version }}"
-          echo "Catalogue Version: ${{ needs.catalogue.inputs.app_Version }}"
-          echo "User Version: ${{ needs.user.inputs.app_Version }}"
+          echo "Cart Version: ${{ needs.cart.inputs.app_version }}"
+          echo "Catalogue Version: ${{ needs.catalogue.inputs.app_version }}"
+          echo "User Version: ${{ needs.user.inputs.app_version }}"
 
