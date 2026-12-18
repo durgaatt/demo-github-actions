@@ -32,3 +32,6 @@ jobs:
       - name: Print github repo name
         run: |
             echo "RepoName: ${{ github.repository }}"
+      - name: Print user
+        run: |
+            echo "UserName: ${{ github.actor }}"
