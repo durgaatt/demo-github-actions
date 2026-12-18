@@ -1,0 +1,28 @@
+
+name: My First Composite Action
+
+description: Custom reusable greeting action
+
+inputs:
+  username:
+    description: Enter username
+    required: true
+
+runs:
+  using: composite
+
+  steps:
+    - name: Welcome User
+      shell: bash
+      run: |
+        echo "Welcome ${{ inputs.username }}"
+
+    - name: Print Date
+      shell: bash
+      run: |
+        echo "Current date:"
+        date
+
+    - name: Success Message
+      shell: bash
+      run: echo "Composite Action executed successfully"
