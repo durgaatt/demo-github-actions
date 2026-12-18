@@ -1,0 +1,33 @@
+name: Docker Image Tag Demo
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    outputs:
+      image_tag: ${{ steps.tag.outputs.image_tag }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Generate Docker Image Tag
+        id: tag
+        run: |
+          IMAGE_TAG=$(git rev-parse --short HEAD)
+          echo "image_tag=$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Print Image Tag
+        run: |
+          echo "Docker Image Tag: ${{ steps.tag.outputs.image_tag }}"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Use Docker Image Tag
+        run: |
+          echo "Deploying image:"
+          echo "doc1338x/app1:${{ needs.build.outputs.image_tag }}"
