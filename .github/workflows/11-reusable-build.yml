@@ -15,7 +15,7 @@ on:
       app_version:
         description: Application Version
         required: true
-        type: number
+        type: string
 
     # outputs:
     #   app_version:
@@ -45,7 +45,7 @@ jobs:
       - name: Set Version
         # id: set-version
         run: |
-          echo "app_version:v${{ inputs.app_Version }}"
+          echo "app_version: ${{ inputs.app_Version }}"
         # run: echo "version=v1.0" >> "$GITHUB_OUTPUT"
 
       - name: Build Completed
