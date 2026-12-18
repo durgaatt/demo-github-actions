@@ -28,5 +28,5 @@ jobs:
       - name: terraform plan
         run: terraform plan
 
-        #      - name: terraform approve
-        #        run: terraform apply -auto-approve
+      - name: terraform approve
+        run: terraform apply -auto-approve
