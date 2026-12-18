@@ -12,9 +12,17 @@ on:
         required: true
         type: string
 
+    outputs:
+      app_version:
+        description: Application version
+        value: ${{ jobs.build.outputs.version }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    outputs:
+      version: ${{ steps.set-version.outputs.version }}
 
     steps:
       - name: Print Application
@@ -29,5 +37,10 @@ jobs:
         run: |
           echo "Building ${{ inputs.app_name }}"
 
+      - name: Set Version
+        id: set-version
+        run: echo "version=v1.0" >> "$GITHUB_OUTPUT"
+
       - name: Build Completed
         run: echo "Build completed successfully"
+
