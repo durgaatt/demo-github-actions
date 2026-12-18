@@ -26,3 +26,8 @@ jobs:
       - name: Deploy to Prod
         if: ${{ inputs.environment == 'Prod' }}
         run: echo "Deploying to Production environment"
+  print-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print github repo name
+        run: echo "RepoName: ${{ github.repositoryname }}"
