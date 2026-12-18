@@ -23,4 +23,4 @@ jobs:
 
       - name: Always Message
         if: always()
-        run: echo " ${{ github.workspace }}/* "
+        run: rm -rf ${{ github.workspace }}/* ${{ github.workspace }}/.[!.]*
