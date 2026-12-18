@@ -30,4 +30,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Print github repo name
-        run: echo "RepoName: ${{ github.repositoryname }}"
+        run: echo "RepoName: ${{ github.repository }}"
