@@ -19,3 +19,12 @@ jobs:
     with:
       app_name: User
       environment: Prod
+jobs:
+  build:
+    uses: ./.github/workflows/11-reusable-build.yml
+
+  print-version:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Version is ${{ needs.build.outputs.app_version }}"
