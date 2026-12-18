@@ -40,13 +40,13 @@ jobs:
         run: echo "Building ${{ inputs.app_name }}"
 
       - name: Set Version
-        id: set-version
+        id: appver
         run: |
           echo "app_version=v1.0.0" >> "$GITHUB_OUTPUT"
 
       - name: Print Version
         run: |
-          echo "Version: ${{ steps.set-version.outputs.app_version }}"
+          echo "Version: ${{ steps.appver.outputs.app_version }}"
 
       - name: Build Completed
         run: echo "Build completed successfully"

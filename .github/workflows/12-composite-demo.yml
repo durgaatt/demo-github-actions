@@ -1,0 +1,21 @@
+
+name: Composite Action Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Call My Custom Action
+        uses: ./.github/actions/hello-action
+        with:
+          username: Durga
+
+      - name: Workflow Completed
+        run: echo "Main workflow completed"
