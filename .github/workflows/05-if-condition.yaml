@@ -1,0 +1,28 @@
+name: If Condition Demo
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Select Environment
+        required: true
+        type: choice
+        options:
+          - Dev
+          - QA
+          - Prod
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Dev
+        if: ${{ inputs.environment == 'Dev' }}
+        run: echo "Deploying to Dev environment"
+
+      - name: Deploy to QA
+        if: ${{ inputs.environment == 'QA' }}
+        run: echo "Deploying to QA environment"
+
+      - name: Deploy to Prod
+        if: ${{ inputs.environment == 'Prod' }}
+        run: echo "Deploying to Production environment"
